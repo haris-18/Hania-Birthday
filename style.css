@@ -1,0 +1,273 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(70, 62, 62);
+  color: #fff;
+  overflow: auto;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background: url("joshua-harris--rkW0aKhOMA-unsplash.jpg") center/cover no-repeat;
+  opacity: 5;
+  z-index: -1;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 700px;
+}
+
+.title {
+  font-size: 1.8rem;
+  color: #f8f8f8;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tabs input {
+  display: none;
+}
+
+.tabs label {
+  display: inline-block;
+  margin: 5px 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tabs label:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.tabs input:checked + label {
+  background: linear-gradient(90deg, #ff85a2, #84b6ff);
+  color: white;
+}
+
+.content {
+  margin-top: 30px;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.tab-content {
+  display: none;
+  width: 100%;
+  animation: fade 0.5s ease;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#home:checked ~ .content .home,
+#something:checked ~ .content .something,
+#wish:checked ~ .content .wish {
+  display: block;
+}
+
+.something h2 {
+  color: #ffb6c1;
+  margin-bottom: 10px;
+}
+.something .hint {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+.something audio {
+  margin: 10px 0 20px;
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content: flex-start;
+}
+
+.gallery img,
+.gallery video {
+  width: 60%;
+  max-width: 300px;
+  border-radius: 15px;
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery img:hover,
+.gallery video:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+
+.wish h2 {
+  color: #ffd1f3;
+  margin-bottom: 15px;
+}
+.para {
+  color: #eaeaea;
+  max-width: 500px;
+  line-height: 1.6;
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.content {
+  overflow-y: auto;
+}
+.something {
+  overflow-y: auto;
+  max-height: 50vh; 
+  padding-bottom: 30px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.something::-webkit-scrollbar {
+  width: 6px;
+}
+.something::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.flower {
+  position: fixed;
+  bottom: 0;
+  left: 40px;
+  width: 80px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  animation: fadeInFlower 2s ease-in forwards;
+  z-index: 1;
+}
+
+@keyframes fadeInFlower {
+  from { opacity: 0; transform: translateY(50px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stem {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 140px;
+  background: linear-gradient(to top, #2d5a2d, #57a957);
+  border-radius: 3px;
+  animation: growStem 2.5s ease-out forwards;
+  transform-origin: bottom;
+}
+
+@keyframes growStem {
+  0% { height: 0; }
+  100% { height: 140px; }
+}
+
+.petal {
+  position: absolute;
+  bottom: 140px;
+  width: 55px;
+  height: 55px;
+  background: radial-gradient(circle at 20px 15px, #ff5078 15%, #a80038 80%);
+  border-radius: 60% 60% 45% 45%;
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: bloom 3s ease forwards;
+  box-shadow: 0 0 15px rgba(255, 70, 100, 0.4);
+}
+
+@keyframes bloom {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.petal1 {
+  transform: rotate(0deg) translateY(-8px);
+  z-index: 3;
+  animation-delay: 1.8s;
+}
+.petal2 {
+  transform: rotate(-20deg) translate(-8px, -5px) scale(0.95);
+  z-index: 2;
+  animation-delay: 2s;
+}
+.petal3 {
+  transform: rotate(20deg) translate(8px, -5px) scale(0.95);
+  z-index: 2;
+  animation-delay: 2.2s;
+}
+.petal4 {
+  transform: rotate(0deg) translateY(-15px) scale(1.1);
+  z-index: 1;
+  opacity: 0.8;
+  animation-delay: 2.4s;
+}
+
+.petal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255, 70, 100, 0.4);
+  opacity: 0.6;
+}
+
+.leaf {
+  position: absolute;
+  bottom: 60px;
+  width: 30px;
+  height: 15px;
+  background: linear-gradient(to right, #2d5a2d, #57a957);
+  border-radius: 20px 0 20px 0;
+  opacity: 0;
+  animation: growLeaf 3s ease forwards;
+}
+
+@keyframes growLeaf {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(10deg); opacity: 1; }
+}
+
+.leaf1 {
+  left: 10px;
+  transform-origin: left center;
+  animation-delay: 1.5s;
+}
+
+.leaf2 {
+  left: 35px;
+  transform: scaleX(-1);
+  transform-origin: right center;
+  animation-delay: 1.8s;
+}
